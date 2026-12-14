@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Puja &amp; Sambit’s Ring Ceremony</title>
+<meta name="claude:search" content="An engagement invitation website for Puja and Sambit’s ring ceremony. Guests see the families, date and venue, watch a countdown, open a map and add the event to their calendar. A golden theme with a Krishna mandir and two linked rings.">
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff5d6;--ink:#3b2a05;--deep:#765209;--on:#fff8e1;--gold:#f7cf5a;--accent:#765209;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1d1604;--ink:#fbefc9;--deep:#5a3f07;--accent:#f7cf5a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1d1604;--ink:#fbefc9;--deep:#5a3f07;--accent:#f7cf5a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:300 1.1rem/1.6 Mukta,system-ui,sans-serif;text-align:center}
+h1,h2{font-family:"Rozha One",Georgia,serif;font-weight:400;line-height:1.15}
+h2{font-size:2rem;color:var(--accent);margin-bottom:1.2rem}
+header{background:var(--deep);color:var(--on);padding:3.5rem 1.2rem 3rem}
+.rings{position:relative;width:190px;height:130px;margin:0 auto 1.5rem}
+.rings i{position:absolute;top:10px;width:115px;height:115px;border-radius:50%;border:9px solid var(--gold);box-shadow:inset 0 0 0 2px #ffe3ab}
+.rings i:first-child{left:0}.rings i:last-child{right:0}
+.rings i:last-child::after{content:"";position:absolute;top:-19px;left:39px;width:20px;height:20px;background:#fff6dc;transform:rotate(45deg);box-shadow:0 0 18px #ffe3ab}
+h1{font-size:clamp(3rem,15vw,6rem)}
+h1 span{display:block;font-size:.45em;color:var(--gold)}
+.border{height:22px;background:conic-gradient(from 135deg at 50% 0,var(--deep) 90deg,#0000 0) 0 0/30px 22px repeat-x}
+section{max-width:44rem;margin:auto;padding:3rem 1.2rem}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:2rem}
+.pair h3{font:400 2rem "Rozha One",Georgia,serif;color:var(--accent)}
+.when{font:400 clamp(1.8rem,7vw,2.8rem)/1.3 "Rozha One",Georgia,serif}
+.count{display:flex;justify-content:center;gap:.6rem;margin-top:1.8rem}
+.count div{flex:1;max-width:6.5rem;background:var(--deep);color:var(--on);border-radius:50% 50% 8px 8px;padding:1.3rem 0 .6rem;font-size:.9rem}
+.count b{display:block;font:400 1.9rem "Rozha One",Georgia,serif;color:var(--gold)}
+a{display:inline-block;margin:1rem .3rem 0;padding:.7rem 1.4rem;border-radius:99px;background:var(--gold);color:#3a1c1c;font-weight:600;text-decoration:none}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+footer{background:var(--deep);color:var(--on);padding:2.5rem 1.2rem}
+.rings i:first-child{animation:left 1.8s ease-out both}
+.rings i:last-child{animation:right 1.8s ease-out both}
+@keyframes left{from{transform:translateX(-60vw) rotate(-180deg);opacity:0}}
+@keyframes right{from{transform:translateX(60vw) rotate(180deg);opacity:0}}
+header h1,header p{animation:rise 1.2s 1.4s ease-out both}
+@keyframes rise{from{transform:translateY(24px);opacity:0}}
+.petal{position:fixed;top:-20px;width:12px;height:16px;border-radius:80% 0;background:var(--gold);pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.petal{display:none}}
+#doors{position:fixed;inset:0;z-index:20;border:0;padding:0;background:none;cursor:pointer;perspective:1200px}
+#doors i{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#b8860b,#f7cf5a,#b8860b);box-shadow:inset 0 0 0 10px #b8860b,inset 0 0 0 13px #fff1b8;transition:transform 1.6s ease-in-out}
+#doors i:first-child{left:0;transform-origin:left}
+#doors i:nth-child(2){right:0;transform-origin:right}
+#doors span{position:absolute;left:50%;top:50%;translate:-50% -50%;width:9.5rem;height:9.5rem;border-radius:50%;display:grid;place-content:center;background:#e9a23b;color:#3a1c1c;font:400 1.4rem/1.3 "Rozha One",Georgia,serif}
+body.open #doors{pointer-events:none}
+body.open #doors i:first-child{transform:rotateY(-105deg)}
+body.open #doors i:nth-child(2){transform:rotateY(105deg)}
+body.open #doors span{display:none}
+body:not(.open) .rings i,body:not(.open) header h1,body:not(.open) header p{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){#doors i{transition:none}}
+</style>
+</head>
+<body>
+<button id="doors" type="button"><i></i><i></i><span>Tap to<br>open</span></button>
+<header>
+  <svg viewBox="0 0 200 130" width="210" role="img" aria-label="Krishna mandir" fill="#f7cf5a">
+    <path d="M100 8v18" stroke="#f7cf5a" stroke-width="3"/><path d="M101 8l24 6-24 8z"/>
+    <path d="M72 118V75Q76 38 100 24Q124 38 128 75V118Z"/>
+    <path d="M28 118V82Q48 48 68 82V118ZM132 118V82Q152 48 172 82V118Z"/>
+    <path d="M18 118h164v10H18z"/>
+    <path d="M88 118V92q12-18 24 0v26ZM40 118V96q8-12 16 0v22ZM144 118V96q8-12 16 0v22Z" fill="#765209"/>
+  </svg>
+  <p style="margin-bottom:1.5rem">Jai Shri Krishna</p>
+  <div class="rings" aria-hidden="true"><i></i><i></i></div>
+  <h1>Puja <span>&amp;</span> Sambit</h1>
+  <p>invite you to their ring ceremony</p>
+</header>
+<div class="border"></div>
+<section>
+  <h2>With the blessings of our parents</h2>
+  <div class="pair">
+    <div><h3>Puja</h3><p>Daughter of<br>Smt. Nirupama Bhuyan<br>&amp; Sj. Rajendra Prasad Bhuyan</p></div>
+    <div><h3>Sambit</h3><p>Son of<br>Smt. Manorama Mohanty<br>&amp; Sj. Subash Ch. Mohanty</p></div>
+  </div>
+</section>
+<section>
+  <h2>Save the date</h2>
+  <p class="when">Wednesday, 23 December 2026<br>10:00 am onwards</p>
+  <div class="count" id="count" aria-label="Time left until the ceremony"></div>
+  <a target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Puja+%26+Sambit+Ring+Ceremony&dates=20261223T043000Z/20261223T083000Z&location=Sai+Temple,+Naiguan,+Cuttack">Add to Google Calendar</a>
+</section>
+<section>
+  <h2>Venue</h2>
+  <p class="when">Sai Temple</p>
+  <p>Naiguan, Cuttack</p>
+  <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Sai+Temple+Naiguan+Cuttack">Open in Google Maps</a>
+</section>
+<footer>
+  <h1 style="font-size:1.8rem">We look forward to your presence and blessings</h1>
+</footer>
+<script>
+const end = new Date('2026-12-23T10:00:00+05:30').getTime(), box = document.getElementById('count');
+function tick(){
+  const s = Math.floor((end - Date.now()) / 1000);
+  if (s <= 0) { box.textContent = 'The celebration has begun.'; return; }
+  box.innerHTML = [['days', s/86400], ['hours', s%86400/3600], ['mins', s%3600/60], ['secs', s%60]]
+    .map(([n,v]) => `<div><b>${Math.floor(v)}</b>${n}</div>`).join('');
+}
+tick(); setInterval(tick, 1000);
+const doors = document.getElementById('doors');
+doors.onclick = () => {
+  document.body.classList.add('open');
+  setTimeout(() => doors.remove(), 1700);
+};
+for (let i = 0; i < 18; i++) {
+  const p = document.createElement('i');
+  p.className = 'petal';
+  p.style.cssText = `left:${Math.random()*100}%;animation-duration:${7+Math.random()*7}s;animation-delay:${Math.random()*8}s`;
+  document.body.append(p);
+}
+</script>
+</body>
+</html>
